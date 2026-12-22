@@ -1,0 +1,9 @@
+Enterprise Search
+Copyright 2026 Behrooz Razeghi
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Third-party packages, datasets and model weights keep their own licenses; see
+docs/dependency-licenses.md. EnterpriseRAG-Bench (MIT License, Copyright 2026
+DanswerAI, Inc.) is by Sun, Rahmfeld, Weaver, Chen, Desai, Huang and Butler. The
+judge prompts in src/enterprise_search/evals/judge.py follow the metric definitions
+of its evaluation harness. No benchmark document is redistributed in this repository.

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Search</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f2f4f6;--panel:#fff;--ink:#10181f;--muted:#5b6770;--line:#d5dbe0;--kw:#a8620b;--sem:#4b3fb5;--ok:#0c6b58;--warn:#9a2b1e;--mark:#ffe58a;--focus:#1d5fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1418;--panel:#171e24;--ink:#e8edf1;--muted:#93a0aa;--line:#2b353d;--kw:#e0a04a;--sem:#a69cff;--ok:#5fd0b4;--warn:#ff8f7d;--mark:#6b5a12;--focus:#7fb0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.01em}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+#index-info{color:var(--muted);font-size:13px}
+form{display:grid;gap:12px}
+#q{width:100%;font-family:inherit;font-size:26px;font-weight:300;line-height:1.3;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 0;border-radius:0}
+#q::placeholder{color:var(--muted)}
+#q:focus{outline:0;border-bottom-color:var(--focus)}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg label{padding:5px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0}
+.seg input:checked+span{font-weight:600}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+button{cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-left:auto}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section{margin-top:32px}
+h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px}
+#answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:18px 20px;white-space:pre-wrap}
+#answer.refused{border-left-color:var(--warn)}
+.cite{font-family:inherit;font-size:12px;align-self:start;justify-self:start;line-height:1.5;font-weight:600;padding:0 5px;margin:0 1px;border-radius:4px;vertical-align:1px;border:1px solid var(--ok);color:var(--ok);background:transparent}
+ol.sources{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ol.sources li{font-size:14px;display:grid;grid-template-columns:34px 1fr;gap:6px}
+ol.sources q{color:var(--muted)}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-bottom:10px}
+.result h3{margin:0;font-size:16px;font-weight:600}
+.result .where{color:var(--muted);font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;font-size:14.5px;max-width:74ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.trail{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px}
+.trail span{padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.trail .kw{color:var(--kw)}.trail .sem{color:var(--sem)}.trail .rr{color:var(--ok)}.trail .fused{color:var(--muted)}
+a.open{font-size:13px;color:var(--focus)}
+#timing{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-top:8px}
+#timing i{display:block;height:100%}
+#timing-legend{font-size:12.5px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+#timing-legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#status{color:var(--muted);font-size:14px;margin-top:18px;min-height:22px}
+dialog{max-width:min(820px,94vw);width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog header{padding:14px 18px;border-bottom:1px solid var(--line);margin:0}
+dialog pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui,sans-serif;max-height:70vh;overflow:auto}
+mark{background:var(--mark);color:inherit;padding:1px 0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Enterprise Search</h1><div id="index-info">Connecting…</div></header>
+<form id="form">
+  <label for="q" hidden>Question or keywords</label>
+  <input id="q" name="q" autocomplete="off" placeholder="Ask a question or type keywords" autofocus>
+  <div class="controls">
+    <div class="seg" role="radiogroup" aria-label="Output">
+      <label><input type="radio" name="what" value="ask" checked><span>Answer</span></label>
+      <label><input type="radio" name="what" value="search"><span>Passages only</span></label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Retrieval mode" id="modes">
+      <label><input type="radio" name="mode" value="bm25" checked><span>Keyword</span></label>
+      <label><input type="radio" name="mode" value="hybrid"><span>Hybrid</span></label>
+      <label><input type="radio" name="mode" value="dense"><span>Semantic</span></label>
+    </div>
+    <label>Source <select id="source"><option value="">All</option></select></label>
+    <button class="primary" type="submit">Search</button>
+  </div>
+</form>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="answer-section" hidden><h2>Answer</h2><div id="answer"></div><ol class="sources" id="citations"></ol></section>
+<section id="timing-section" hidden><h2>Where the time went</h2><div id="timing"></div><div id="timing-legend"></div></section>
+<section id="results-section" hidden><h2 id="results-title">Passages</h2><div id="results"></div></section>
+</main>
+<dialog id="doc"><header><h1 id="doc-title"></h1><div id="doc-where" style="color:var(--muted);font-size:13px"></div></header><pre id="doc-text"></pre>
+<form method="dialog" style="padding:12px 18px;border-top:1px solid var(--line)"><button>Close</button></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const STAGES = [['bm25','Keyword','var(--kw)'],['embed_query','Embed query','#8b95a1'],['dense','Semantic','var(--sem)'],['fuse','Fuse','#b8c0c8'],['fetch','Fetch','#69747d'],['rerank','Rerank','var(--ok)'],['generate','Write answer','var(--focus)']];
+
+async function api(path, body) {
+  const res = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : undefined);
+  if (!res.ok) { let d = res.statusText; try { d = (await res.json()).detail || d; } catch (e) {} throw new Error(typeof d === 'string' ? d : JSON.stringify(d)); }
+  return res.json();
+}
+
+async function init() {
+  try {
+    const h = await api('/health');
+    if (h.status !== 'ok') { $('index-info').textContent = h.detail || 'No index'; return; }
+    $('index-info').textContent = `${h.documents.toLocaleString()} documents · ${h.chunks.toLocaleString()} chunks · ${h.llm ? h.llm.model : 'no LLM: passages only'}`.replaceAll(' · ', ', ');
+    for (const s of h.sources) $('source').append(new Option(s, s));
+    if (!h.modes.includes('hybrid')) $('modes').hidden = true;
+    document.querySelector(`input[name=mode][value=${h.default_mode}]`).checked = true;
+  } catch (e) { $('index-info').textContent = 'Server not reachable'; }
+}
+
+function renderAnswer(a) {
+  const box = $('answer'); box.textContent = ''; box.className = a.refused ? 'refused' : '';
+  for (const part of a.text.split(/(\[S\d+\])/)) {
+    const m = part.match(/^\[(S\d+)\]$/);
+    if (m && a.citations.some(c => c.marker === m[1])) {
+      const b = el('button', 'cite', m[1]); b.type = 'button';
+      b.onclick = () => { const t = document.querySelector(`[data-marker="${m[1]}"]`); if (t) t.scrollIntoView({behavior:'smooth', block:'center'}); };
+      box.append(b);
+    } else box.append(part);
+  }
+  const list = $('citations'); list.textContent = '';
+  for (const c of a.citations) {
+    const li = el('li'); li.dataset.marker = c.marker;
+    li.append(el('span', 'cite', c.marker));
+    const d = el('div'); d.append(el('strong', null, c.title), document.createTextNode(' '));
+    const link = el('a', 'open', 'Show in document'); link.href = '#'; link.onclick = e => { e.preventDefault(); openDoc(c.doc_id, c.start, c.end); };
+    d.append(link, el('br'), el('q', null, c.quote)); li.append(d); list.append(li);
+  }
+  $('answer-section').hidden = false;
+}
+
+function renderTiming(t) {
+  const bar = $('timing'), legend = $('timing-legend'); bar.textContent = ''; legend.textContent = '';
+  const get = k => t[k] ?? t['search.' + k] ?? 0;
+  const total = STAGES.reduce((s, [k]) => s + get(k), 0) || 1;
+  for (const [k, label, color] of STAGES) {
+    const ms = get(k); if (!ms) continue;
+    const seg = el('i'); seg.style.width = (100 * ms / total) + '%'; seg.style.background = color; seg.title = `${label}: ${ms.toFixed(1)} ms`; bar.append(seg);
+    const item = el('span'); const sw = el('b'); sw.style.background = color; item.append(sw, `${label} ${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`); legend.append(item);
+  }
+  $('timing-section').hidden = false;
+}
+
+function renderHits(hits, mode) {
+  const box = $('results'); box.textContent = '';
+  $('results-title').textContent = hits.length ? `Passages (${hits.length})` : 'No passages found';
+  hits.forEach((h, i) => {
+    const r = el('article', 'result');
+    r.append(el('h3', null, `${i + 1}. ${h.title || h.doc_id}`), el('div', 'where', `${h.source} · ${h.uri}`.replace(' · ', ', ')));
+    const trail = el('div', 'trail'), s = h.scores;
+    if (s.bm25_rank) trail.append(el('span', 'kw', `keyword rank ${s.bm25_rank}`));
+    if (s.dense_rank) trail.append(el('span', 'sem', `semantic rank ${s.dense_rank}`));
+    if (s.rrf != null) trail.append(el('span', 'fused', `fused rank ${i + 1}`));
+    if (s.rerank != null) trail.append(el('span', 'rr', `reranker ${s.rerank}`));
+    r.append(trail, el('p', null, h.text.length > 420 ? h.text.slice(0, 420).trimEnd() + '…' : h.text));
+    const link = el('a', 'open', 'Open document'); link.href = '#'; link.onclick = e => { e.preventDefault(); openDoc(h.doc_id, h.start, h.end); };
+    r.append(link); box.append(r);
+  });
+  $('results-section').hidden = false;
+}
+
+async function openDoc(id, start, end) {
+  try {
+    const d = await api('/documents/' + encodeURIComponent(id));
+    $('doc-title').textContent = d.title || d.id; $('doc-where').textContent = `${d.source}, ${d.uri}`;
+    const pre = $('doc-text'); pre.textContent = '';
+    const m = el('mark', null, d.text.slice(start, end));
+    pre.append(d.text.slice(0, start), m, d.text.slice(end));
+    $('doc').showModal(); m.scrollIntoView({block:'center'});
+  } catch (e) { $('status').textContent = 'Could not open the document: ' + e.message; }
+}
+
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const q = $('q').value.trim(); if (!q) return;
+  const what = new FormData(ev.target).get('what'), mode = new FormData(ev.target).get('mode');
+  const body = {mode, sources: $('source').value ? [$('source').value] : null};
+  $('status').textContent = what === 'ask' ? 'Searching and writing an answer…' : 'Searching…';
+  for (const id of ['answer-section', 'timing-section', 'results-section']) $(id).hidden = true;
+  try {
+    if (what === 'ask') {
+      const a = await api('/ask', {question: q, k: 8, ...body});
+      renderAnswer(a); renderTiming(a.timings_ms); renderHits(a.hits, mode);
+      $('status').textContent = `Done in ${Math.round(a.timings_ms.total)} ms` + (a.dropped_citations ? `. ${a.dropped_citations} citation(s) failed verification and were removed.` : '');
+    } else {
+      const r = await api('/search', {query: q, k: 10, ...body});
+      renderTiming(r.timings_ms); renderHits(r.hits, mode);
+      $('status').textContent = `Done in ${r.timings_ms.total.toFixed(1)} ms`;
+    }
+  } catch (e) { $('status').textContent = 'Search failed: ' + e.message; }
+});
+init();
+</script>
+</body>
+</html>

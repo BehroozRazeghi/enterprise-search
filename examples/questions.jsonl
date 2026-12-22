@@ -1,0 +1,10 @@
+{"question": "How many vacation days do full-time employees get per year?", "expected_doc_ids": ["doc_ca68b72c00f5886b0169"]}
+{"question": "How many unused leave days can be carried over, and by when must they be used?", "expected_doc_ids": ["doc_ca68b72c00f5886b0169", "slack-people-ops-0306"]}
+{"question": "What is the daily meal allowance when travelling?", "expected_doc_ids": ["doc_92b18316ed674a0a566f"]}
+{"question": "What changed optimizer.heuristic_threshold and why?", "expected_doc_ids": ["OPS-1432"]}
+{"question": "What are the acceptance criteria for Project Kestrel?", "expected_doc_ids": ["ENG-2210"]}
+{"question": "Did the streaming ETA service meet its latency target in the load test?", "expected_doc_ids": ["slack-eng-routing-0412", "ENG-2210"]}
+{"question": "Who can approve a rollback during a SEV2?", "expected_doc_ids": ["doc_28b86c254e0c91cab9ab"]}
+{"question": "How many nodes were approved for Kestrel in each region?", "expected_doc_ids": ["mail-kestrel-capacity"]}
+{"question": "How do I reset a forgotten laptop password?", "expected_doc_ids": ["doc_325a350306c892fb2ccd"]}
+{"question": "What is the company's policy on bringing pets to the office?", "expected_doc_ids": []}

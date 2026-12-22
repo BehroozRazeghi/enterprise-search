@@ -1,0 +1,45 @@
+{
+ "tier": "10k",
+ "cpu_count": 2,
+ "embedder": "static:wordllama-l2-supercat-256",
+ "note": "build_index wall time, 2 worker processes, nothing else running",
+ "strategies": {
+  "document": {
+   "chunks": 10797,
+   "chunks_per_document": 1.0,
+   "build_seconds": 42.17,
+   "seconds_per_1000_documents": 3.91
+  },
+  "fixed": {
+   "chunks": 50174,
+   "chunks_per_document": 4.65,
+   "build_seconds": 41.49,
+   "seconds_per_1000_documents": 3.84
+  },
+  "paragraph": {
+   "chunks": 47264,
+   "chunks_per_document": 4.38,
+   "build_seconds": 38.5,
+   "seconds_per_1000_documents": 3.57
+  },
+  "section": {
+   "chunks": 51898,
+   "chunks_per_document": 4.81,
+   "build_seconds": 35.39,
+   "seconds_per_1000_documents": 3.28
+  },
+  "semantic": {
+   "chunks": 50046,
+   "chunks_per_document": 4.64,
+   "build_seconds": 75.22,
+   "seconds_per_1000_documents": 6.97
+  },
+  "parent": {
+   "chunks": 166024,
+   "chunks_per_document": 15.38,
+   "build_seconds": 43.61,
+   "seconds_per_1000_documents": 4.04
+  }
+ },
+ "documents": 10797
+}

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+*.whl
+*.tar.gz
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Search indexes (contain the full text of your documents)
+.esearch/
+*.esearch/
+index/
+vector-store/
+qdrant_storage/
+qdrant-data/
+
+# Benchmark data and runs (EnterpriseRAG-Bench text must not be redistributed or pushed)
+data/
+runs/
+EnterpriseRAG-Bench/
+answers.jsonl
+*.upstream.jsonl
+*.zip
+*.parquet
+
+# Model weights and caches
+models/
+*.safetensors
+*.pt
+*.bin
+*.onnx
+*.gguf
+
+# Local databases and logs
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

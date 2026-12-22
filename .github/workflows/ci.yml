@@ -1,0 +1,48 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[api,static,qdrant,tracing,test]'
+      - run: python -m pytest -q
+      - name: Quick start from the README
+        run: |
+          esearch index examples/corpus --index /tmp/esearch
+          esearch search "can I carry over unused holiday" --index /tmp/esearch -k 3
+          esearch eval examples/questions.jsonl --index /tmp/esearch
+  core-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . pytest
+      - name: BM25-only install (NumPy is the only dependency)
+        run: python -m pytest -q tests/test_core.py tests/test_pipeline.py
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t enterprise-search .
+      - name: Serve the example index and query it
+        run: |
+          mkdir -p index && chmod 777 index
+          docker run --rm -v "$PWD/index:/index" -v "$PWD/examples:/examples:ro" enterprise-search esearch index /examples/corpus --index /index
+          docker run -d --name es -p 8000:8000 -v "$PWD/index:/index" enterprise-search
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break || sleep 1; done
+          curl -sf -X POST http://127.0.0.1:8000/search -H 'Content-Type: application/json' -d '{"query": "rollback approval"}' | grep -q "Incident response runbook"
+          docker rm -f es

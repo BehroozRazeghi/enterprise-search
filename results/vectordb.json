@@ -1,0 +1,237 @@
+{
+ "qdrant_version": "1.21.0",
+ "index": "50k-section-static",
+ "vectors": 239057,
+ "dim": 256,
+ "embedder": "static:wordllama-l2-supercat-256",
+ "queries": 500,
+ "k": 10,
+ "cpu_count": 2,
+ "configs": {
+  "numpy exact": {
+   "recall_vs_exact": 1.0,
+   "latency_ms": {
+    "n": 500,
+    "mean": 23.203,
+    "p50": 22.012,
+    "p95": 28.698,
+    "p99": 29.512,
+    "max": 33.294
+   },
+   "build_seconds": 0.0,
+   "engine": "local",
+   "matrix_mb": 233.5
+  },
+  "qdrant hnsw ef=16": {
+   "recall_vs_exact": 0.614,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.226,
+    "p50": 2.189,
+    "p95": 2.631,
+    "p99": 3.518,
+    "max": 4.551
+   },
+   "hnsw_ef": 16,
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant hnsw ef=32": {
+   "recall_vs_exact": 0.7298,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.267,
+    "p50": 2.228,
+    "p95": 2.668,
+    "p99": 3.383,
+    "max": 4.948
+   },
+   "hnsw_ef": 32,
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant hnsw ef=64": {
+   "recall_vs_exact": 0.834,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.438,
+    "p50": 2.401,
+    "p95": 2.821,
+    "p99": 3.597,
+    "max": 4.883
+   },
+   "hnsw_ef": 64,
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant hnsw ef=128": {
+   "recall_vs_exact": 0.9062,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.797,
+    "p50": 2.73,
+    "p95": 3.433,
+    "p99": 4.546,
+    "max": 5.766
+   },
+   "hnsw_ef": 128,
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant hnsw ef=256": {
+   "recall_vs_exact": 0.9528,
+   "latency_ms": {
+    "n": 500,
+    "mean": 3.173,
+    "p50": 3.136,
+    "p95": 3.667,
+    "p99": 4.306,
+    "max": 7.308
+   },
+   "hnsw_ef": 256,
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant exact": {
+   "recall_vs_exact": 1.0,
+   "latency_ms": {
+    "n": 500,
+    "mean": 31.754,
+    "p50": 30.477,
+    "p95": 38.66,
+    "p99": 41.022,
+    "max": 51.455
+   },
+   "build_seconds": 64.3,
+   "upload_seconds": 34.3,
+   "engine": "qdrant",
+   "quantization": null
+  },
+  "qdrant hnsw + int8 ef=16": {
+   "recall_vs_exact": 0.6026,
+   "latency_ms": {
+    "n": 500,
+    "mean": 1.932,
+    "p50": 1.895,
+    "p95": 2.278,
+    "p99": 2.852,
+    "max": 3.499
+   },
+   "hnsw_ef": 16,
+   "build_seconds": 52.0,
+   "upload_seconds": 34.0,
+   "engine": "qdrant",
+   "quantization": "scalar"
+  },
+  "qdrant hnsw + int8 ef=32": {
+   "recall_vs_exact": 0.7262,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.178,
+    "p50": 2.146,
+    "p95": 2.586,
+    "p99": 3.296,
+    "max": 5.308
+   },
+   "hnsw_ef": 32,
+   "build_seconds": 52.0,
+   "upload_seconds": 34.0,
+   "engine": "qdrant",
+   "quantization": "scalar"
+  },
+  "qdrant hnsw + int8 ef=64": {
+   "recall_vs_exact": 0.8224,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.252,
+    "p50": 2.208,
+    "p95": 2.67,
+    "p99": 3.325,
+    "max": 6.029
+   },
+   "hnsw_ef": 64,
+   "build_seconds": 52.0,
+   "upload_seconds": 34.0,
+   "engine": "qdrant",
+   "quantization": "scalar"
+  },
+  "qdrant hnsw + int8 ef=128": {
+   "recall_vs_exact": 0.894,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.569,
+    "p50": 2.42,
+    "p95": 3.075,
+    "p99": 4.476,
+    "max": 53.095
+   },
+   "hnsw_ef": 128,
+   "build_seconds": 52.0,
+   "upload_seconds": 34.0,
+   "engine": "qdrant",
+   "quantization": "scalar"
+  },
+  "qdrant hnsw + int8 ef=256": {
+   "recall_vs_exact": 0.9288,
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.775,
+    "p50": 2.751,
+    "p95": 3.206,
+    "p99": 4.043,
+    "max": 4.35
+   },
+   "hnsw_ef": 256,
+   "build_seconds": 52.0,
+   "upload_seconds": 34.0,
+   "engine": "qdrant",
+   "quantization": "scalar"
+  }
+ },
+ "bm25": {
+  "local": {
+   "latency_ms": {
+    "n": 500,
+    "mean": 3.042,
+    "p50": 2.967,
+    "p95": 4.911,
+    "p99": 6.186,
+    "max": 7.545
+   },
+   "memory_mb": 204.4
+  },
+  "qdrant sparse": {
+   "latency_ms": {
+    "n": 500,
+    "mean": 2.414,
+    "p50": 2.348,
+    "p95": 3.259,
+    "p99": 3.966,
+    "max": 4.53
+   },
+   "top1_agreement": 1.0,
+   "overlap_at_10": 1.0
+  }
+ },
+ "qdrant_dense_plus_sparse": {
+  "build_seconds": 132.1,
+  "server_side_hybrid_latency_ms": {
+   "n": 500,
+   "mean": 4.19,
+   "p50": 4.078,
+   "p95": 5.283,
+   "p99": 6.138,
+   "max": 8.632
+  }
+ }
+}

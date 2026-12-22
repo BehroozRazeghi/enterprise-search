@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+runs
+data
+.esearch
+tests
+benchmarks
+docs
+results
+**/__pycache__
+*.egg-info

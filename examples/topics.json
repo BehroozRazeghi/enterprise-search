@@ -1,0 +1,6 @@
+{
+  "people": ["leave", "vacation", "parental", "sick"],
+  "incidents": ["incident", "outage", "sev1", "sev2", "rollback"],
+  "finance": ["expense", "reimbursed", "renewal", "credit"],
+  "engineering": ["latency", "service", "deploy", "optimizer"]
+}

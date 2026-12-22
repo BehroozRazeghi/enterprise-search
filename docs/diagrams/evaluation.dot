@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: Apache-2.0
+digraph evaluation {
+ graph [rankdir=TB, bgcolor="white", pad=.3, nodesep=.3, ranksep=.42, compound=true, fontname="DejaVu Sans", fontsize=19, fontcolor="#191919",
+        label="How the system is evaluated: each stage has its own measurement\n ", labelloc=t, labeljust=l, newrank=true];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#b9c3d1", fillcolor="#f6f7f9", fontcolor="#1b2a41", margin=".16,.09", penwidth=1.1];
+ edge [color="#6b7484", arrowsize=.65, fontname="DejaVu Sans", fontsize=9.5, fontcolor="#4a5873", penwidth=1.1];
+
+ bench [label="EnterpriseRAG-Bench\n511,957 documents · 9 sources · 500 questions in 10 types\ngold documents, gold answer and answer facts per question", fillcolor="#e8eef9", color="#257de0"];
+ system [label="Enterprise Search pipeline", fillcolor="#ffffff", color="#1b2a41", penwidth=1.4];
+
+ subgraph cluster_r { label="Retrieval: did we find the evidence?"; fontsize=12; fontcolor="#4a5873"; color="#d9dee7"; style="rounded";
+   recall [label="Context recall@k\nshare of gold documents\nin the top k", fillcolor="#e9f7f3", color="#00b894"];
+   precision [label="Context precision@k\nare the gold documents\nranked at the top?", fillcolor="#e9f7f3", color="#00b894"];
+   rank [label="MRR@10 · nDCG@10\nposition of the first / all\ngold documents", fillcolor="#e9f7f3", color="#00b894"];
+ }
+ subgraph cluster_g { label="Generation: is the answer right and grounded?"; fontsize=12; fontcolor="#4a5873"; color="#d9dee7"; style="rounded";
+   correct [label="Correctness\nagrees with the gold answer\n(LLM judge)", fillcolor="#fff4e8", color="#f47230"];
+   complete [label="Completeness\nshare of gold answer facts\ncontained (LLM judge)", fillcolor="#fff4e8", color="#f47230"];
+   faithful [label="Faithfulness\nshare of claims supported by\nthe retrieved sources (LLM judge)", fillcolor="#fff4e8", color="#f47230"];
+   cite [label="Citation validity\nquote found verbatim in the\ncited passage (deterministic)", fillcolor="#fff4e8", color="#f47230"];
+   refuse [label="Refusal\nrefuses the 20 unanswerable\nquestions, not the others", fillcolor="#fff4e8", color="#f47230"];
+ }
+ subgraph cluster_p { label="Performance: is it fast and affordable?"; fontsize=12; fontcolor="#4a5873"; color="#d9dee7"; style="rounded";
+   latency [label="P50 / P95 / P99 latency\nper stage and end to end"];
+   cost [label="Tokens and cost per question\nindex size and build time"];
+ }
+ stats [label="Reporting\nbootstrap 95% intervals over questions,\nresults per question type", fillcolor="#ffffff", color="#1b2a41", penwidth=1.4];
+
+ bench -> system;
+ system -> precision [label="ranked documents"];
+ precision -> complete [label="answer + citations", ltail=cluster_r];
+ recall -> correct [style=invis]; rank -> faithful [style=invis];
+ correct -> cite [style=invis]; faithful -> refuse [style=invis];
+ cite -> latency [style=invis]; refuse -> cost [style=invis];
+ complete -> latency [label="timings, usage", style=invis];
+ latency -> stats; cost -> stats;
+ {rank=same; recall; precision; rank}
+ {rank=same; correct; complete; faithful}
+ {rank=same; cite; refuse}
+ {rank=same; latency; cost}
+}

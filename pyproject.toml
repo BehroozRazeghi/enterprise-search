@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-search"
+version = "1.0.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+description = "Hybrid search and cited answers over company documents: chunking, BM25, embeddings, Qdrant, reranking, evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+static = ["wordllama>=0.3.9,<0.5", "tokenizers>=0.19,<1"]
+neural = ["sentence-transformers>=3.3,<7"]
+qdrant = ["qdrant-client>=1.12,<2"]
+llm = ["anthropic>=2.23", "openai>=1.40"]
+api = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1", "pydantic>=2.6,<3"]
+files = ["pypdf>=4,<7", "python-docx>=1.1,<2"]
+tracing = ["opentelemetry-sdk>=1.25,<2", "opentelemetry-exporter-otlp-proto-http>=1.25,<2"]
+figures = ["matplotlib>=3.8,<4"]
+test = ["pytest>=8", "httpx>=0.27,<1"]
+all = ["enterprise-search[static,qdrant,llm,api,files]"]
+
+[project.scripts]
+esearch = "enterprise_search.cli:main"
+
+[project.urls]
+Dataset = "https://github.com/onyx-dot-app/EnterpriseRAG-Bench"
+
+[tool.setuptools.package-data]
+enterprise_search = ["web/*.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
